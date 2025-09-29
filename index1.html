@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    section { padding: 60px 20px; }
+    .about-section, .contact-section { background-color: #f9f9f9; }
+    .contact-form label { display: block; margin-bottom: 10px; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 8px; margin-top: 4px; margin-bottom: 15px; box-sizing: border-box; }
+    .contact-form button { padding: 10px 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">WeatherDesk</h1>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="controls">
+        <label class="toggle">
+          <input id="darkToggle" type="checkbox" />
+          <span class="toggle-slider" aria-hidden="true"></span>
+          <span class="toggle-label">Dark</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Weather Dashboard -->
+    <section id="home" class="search-section">
+      <form id="searchForm" class="search-form" aria-label="Search weather">
+        <input
+          id="cityInput"
+          name="city"
+          type="search"
+          placeholder="Search city (e.g. London)"
+          required
+          autocomplete="off"
+        />
+        <button type="submit" id="searchBtn">Search</button>
+      </form>
+
+      <div id="statusRow" class="status-row" aria-live="polite">
+        <div id="loading" class="loader hidden" title="Loading" aria-hidden="true"></div>
+        <p id="errorMsg" class="error-msg hidden"></p>
+      </div>
+
+      <div id="cardsContainer" class="cards-grid" aria-live="polite">
+        <!-- Weather cards injected here -->
+      </div>
+    </section>
+    <br>
+    <br>
+    <br>
+
+    <br>
+    <br>
+    <br>
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <h2>About WeatherDesk</h2>
+      <p>WeatherDesk is a modern weather dashboard built with HTML, CSS, and JavaScript. You can search for any city to see its current weather, including temperature, humidity, and wind speed. Built using Fetch API & Flexbox for a responsive layout WeatherDesk is a modern weather dashboard built with HTML, CSS, and JavaScript. You can search for any city to see its current weather, including temperature, humidity, and wind speed. Built using Fetch API & Flexbox for a responsive layout.
+        Weather is the state of the atmosphere, describing for example the degree to which it is hot or cold, wet or dry, calm or stormy, clear or cloudy. On Earth, most weather phenomena occur in the lowest layer of the planet's atmosphere, the troposphere, just below the stratosphere. Weather refers to day-to-day temperature, precipitation, and other atmospheric conditions, whereas climate is the term for the averaging of atmospheric conditions over longer periods of time.[4] When used without qualification, "weather" is generally understood to mean the weather of Earth.
+    .</p>
+    </section>
+<br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <h2>Contact Us</h2>
+      
+      <form class="contact-form">
+        <label>
+          Name:
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email:
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Message:
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> WeatherAPP</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Dark mode toggle
+    const darkToggle = document.getElementById("darkToggle");
+    darkToggle.addEventListener("change", () => {
+      document.body.classList.toggle("dark-mode", darkToggle.checked);
+    });
+  </script>
+</body>
+</html>
+
